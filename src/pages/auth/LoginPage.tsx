@@ -214,6 +214,11 @@ export default function LoginPage() {
           )}
           <OtpInput onComplete={handleVerifyCode} disabled={loading} />
           {loading && <p className="text-center text-sm text-[var(--color-muted-foreground)]">Verifying...</p>}
+          {/* The email-step widget unmounts here and its token was spent on the first send, so
+              "Resend code" needs its own widget: it solves a fresh single-use token during the
+              resend cooldown, and handleResend's reset() fetches the next one. Without it a
+              resend reaches GoTrue tokenless and is refused (400 captcha_failed). */}
+          <TurnstileWidget ref={codeTurnstileRef} onToken={setCodeToken} />
           <ResendTimer onResend={handleResend} />
           <button onClick={() => { setCodeStep('email'); setError(null) }}
             className="block w-full py-3 min-h-[44px] text-center text-sm font-medium text-[var(--color-muted-foreground)] hover:text-[var(--color-foreground)]">

@@ -177,6 +177,9 @@ export default function SignUpPage() {
             {error && <div role="alert" className="rounded-md bg-[var(--color-destructive)]/10 px-4 py-3 text-sm text-[var(--color-destructive)]">{error}</div>}
             <OtpInput onComplete={handleVerify} disabled={loading} />
             {loading && <p className="text-center text-sm text-[var(--color-muted-foreground)]">Verifying...</p>}
+            {/* Fresh single-use CAPTCHA token for "Resend code": the email-step widget is gone
+                and its token was spent on the first send (see LoginPage.tsx). */}
+            <TurnstileWidget ref={turnstileRef} onToken={setCaptchaToken} />
             <ResendTimer onResend={handleResend} />
           </div>
           <button onClick={() => { setStep('email'); setError(null) }}
